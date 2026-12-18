@@ -14,7 +14,11 @@ Código en Django del servidor de un prototipo que recomienda rutinas de ejercic
 
 ## De qué trata
 
-El trabajo desarrolla un prototipo de sistema de recomendación para rutinas de ejercicio cardiovascular. Este repositorio define los datos del sistema: las personas, sus preferencias, las enfermedades con su rutina y las opiniones. La aplicación móvil está en [C15-Frontend-TG](https://github.com/cardel-trabajos-de-grado/C15-Frontend-TG).
+La información sobre ejercicio disponible en internet es tanta que resulta difícil escoger una rutina adecuada. El trabajo desarrolla un prototipo de sistema de recomendación que sugiere rutinas personalizadas, de baja intensidad, a personas con problemas cardiovasculares.
+
+El documento describe una aplicación web en Django llamada SR ActiveLife. La persona registra edad, sexo, peso, estatura, ritmo cardiaco y enfermedad, y el sistema le propone una rutina con filtrado colaborativo y similitud de coseno. Los datos los elaboró la autora con la base de Cleveland como referencia y una encuesta a profesionales de la salud y el deporte.
+
+Este repositorio define los datos del sistema: las personas, sus preferencias, las enfermedades con su rutina y las opiniones. La aplicación móvil está en [C15-Frontend-TG](https://github.com/cardel-trabajos-de-grado/C15-Frontend-TG).
 
 El código está incompleto. Sus aplicaciones no están registradas en el proyecto Django y el algoritmo de recomendación no aparece en los archivos publicados.
 
@@ -59,8 +63,24 @@ El repositorio no trae instrucciones ni lista de dependencias, y no funciona tal
 4. Guardar las credenciales de un proyecto de Firebase en `credenciales.json`.
 5. Corregir las diferencias entre modelos y vistas que se listan abajo.
 
+## Resultados
+
+El documento (capítulo 6) reporta una encuesta de usabilidad con 10 personas, en su mayoría con enfermedades cardiovasculares:
+
+| Pregunta | Respuestas |
+|---|---|
+| Le agrada la interfaz | 9 sí, 1 no |
+| Es fácil entender cómo funciona | 10 sí |
+| Las opciones son claras | 10 sí |
+| Los objetivos de la aplicación son claros | 9 sí |
+| Aprender a usar el prototipo | fácil para 6, intermedio para 4 |
+| Se adapta a sus necesidades | fácil para 4, intermedio para 6 |
+
+La autora concluye que la similitud de coseno fue la mejor opción por sus tiempos de ejecución, aunque el documento no da cifras de esos tiempos ni de la precisión. Aclara además que el prototipo no garantiza una recomendación óptima, porque depende de la información que se ingrese.
+
 ## Limitaciones
 
+- El código no corresponde a la aplicación del documento, que tiene tres módulos (Usuario, Personas y Rutinas), plantillas HTML y base de datos PostgreSQL. Aquí hay servicios REST con Firebase y una configuración de SQLite.
 - `backend/backend/urls.py` solo publica la ruta de administración.
 - El modelo de opiniones no tiene los campos `like`, `valor` y `enfermedad` que usa su vista.
 - Las vistas de preferencias importan `BackendTG.permisos`, un módulo que no está en el repositorio.
