@@ -11,6 +11,7 @@ Código en Django del servidor de un prototipo que recomienda rutinas de ejercic
 | Año | 2021 |
 | Repositorios del trabajo | [C15-Backend](https://github.com/cardel-trabajos-de-grado/C15-Backend): servicios en Django<br>[C15-Frontend-TG](https://github.com/cardel-trabajos-de-grado/C15-Frontend-TG): aplicación móvil en Ionic |
 | Repositorio original | [PaolaLenis/Backend](https://github.com/PaolaLenis/Backend) |
+| Versión en línea | https://cardel-trabajos-de-grado.github.io/C15-activelife-web/ |
 
 ## De qué trata
 
